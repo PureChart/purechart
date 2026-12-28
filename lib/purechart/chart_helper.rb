@@ -144,6 +144,10 @@ module PureChart
         end
 
         def box_plot(data, configuration = {}, path="")
+            if data.length < 2
+                raise ArgumentError, "box_plot requires at least two data points"
+            end
+
             default_color_config = {
                 colors: {
                     fill: "white",
